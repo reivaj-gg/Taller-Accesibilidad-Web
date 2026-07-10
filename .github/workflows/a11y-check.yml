@@ -1,0 +1,33 @@
+name: Accessibility Check (pa11y)
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  push:
+    branches: [ "main" ]
+
+jobs:
+  a11y:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          
+      - name: Install pa11y and http-server
+        run: npm install -g pa11y http-server
+
+      - name: Start local server
+        run: |
+          # We need to serve the directory where index.html is located
+          http-server ./ -p 8080 &
+          sleep 2
+
+      - name: Run pa11y accessibility tests
+        # This checks the current branch's code
+        run: pa11y http://localhost:8080/index.html
