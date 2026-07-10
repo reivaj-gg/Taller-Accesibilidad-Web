@@ -1,6 +1,8 @@
 name: Accesibility Check (pa11y)
 
 on:
+  push:
+    branches: [ "**" ]
   pull_request:
     branches: [ "main" ]
 
@@ -17,4 +19,6 @@ jobs:
           node-version: '18'
 
       - name: Run pa11y Audit
-        run: npx pa11y ./01-inicio/index.html
+        run: |
+          echo '{"chromeLaunchConfig": {"args": ["--no-sandbox", "--disable-setuid-sandbox"]}}' > .pa11yci.json
+          npx pa11y --config .pa11yci.json ./01-inicio/index.html
