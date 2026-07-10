@@ -1,6 +1,8 @@
 name: Accesibility Check (pa11y)
 
 on:
+  push:
+    branches: [ "**" ]
   pull_request:
     branches: [ "main" ]
 
