@@ -16,6 +16,5 @@ jobs:
         with:
           node-version: '18'
 
-      - name: Run pa11y on Solution
-        # Corre pa11y directamente sobre el archivo HTML local
-        run: npx pa11y ./02-solucion/index.html
+      - name: Run pa11y Audit
+        run: npx pa11y ./01-inicio/index.html
